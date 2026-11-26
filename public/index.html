@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Cloud Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1220;
+    color: #e5eaf3;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 245px;
+    background: #111c30;
+    padding: 28px 18px;
+    border-right: 1px solid #26344c;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: #42c9f5;
+    margin-bottom: 40px;
+}
+
+.logo span {
+    display: block;
+    font-size: 12px;
+    color: #8293ad;
+    font-weight: normal;
+    margin-top: 7px;
+}
+
+.nav-title {
+    font-size: 11px;
+    color: #75859e;
+    margin: 25px 10px 12px;
+    letter-spacing: 2px;
+}
+
+.nav a {
+    display: block;
+    padding: 13px;
+    margin: 7px 0;
+    color: #aab8ce;
+    text-decoration: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.nav a:hover, .nav a.active {
+    background: #193c5b;
+    color: #45cdf7;
+}
+
+.student {
+    position: absolute;
+    bottom: 25px;
+    left: 18px;
+    right: 18px;
+    background: #1c2c43;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.student h4 {
+    color: #46cafa;
+    margin-bottom: 8px;
+}
+
+.student p {
+    font-size: 12px;
+    color: #b7c4d7;
+    margin: 5px 0;
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 245px;
+    padding: 35px;
+    width: calc(100% - 245px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 32px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    color: #f4f7fc;
+}
+
+.topbar p {
+    color: #8494ac;
+    margin-top: 7px;
+}
+
+.live {
+    background: #123c32;
+    color: #42e0a0;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #42e0a0;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(120deg, #17446d, #172c54, #24345d);
+    padding: 32px;
+    border-radius: 17px;
+    margin-bottom: 28px;
+    border: 1px solid #31557e;
+}
+
+.hero h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #c1d3e9;
+    line-height: 1.7;
+}
+
+.hero button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #29bde8;
+    border: none;
+    border-radius: 8px;
+    color: #071728;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* STAT CARDS */
+.section-title {
+    font-size: 19px;
+    margin: 28px 0 17px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+}
+
+.card {
+    background: #142137;
+    border: 1px solid #273a56;
+    padding: 22px;
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #35bce9;
+}
+
+.card .icon {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #899bb5;
+    font-size: 13px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.card .number {
+    font-size: 27px;
+    font-weight: bold;
+    color: #f4f7fc;
+}
+
+.card small {
+    color: #43dca1;
+    display: block;
+    margin-top: 9px;
+}
+
+/* SERVICES */
+.services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+}
+
+.service-card {
+    background: #142137;
+    border: 1px solid #293b56;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.service-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #94a5bd;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.category {
+    display: inline-block;
+    background: #193d5d;
+    color: #49cafa;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* BUTTONS */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.btn {
+    padding: 12px 18px;
+    background: #1c9fc9;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: #147b9e;
+}
+
+.secondary {
+    background: #263b59;
+}
+
+.secondary:hover {
+    background: #365477;
+}
+
+/* STATUS */
+.status-box {
+    background: #142137;
+    padding: 23px;
+    border: 1px solid #293b56;
+    border-radius: 13px;
+    margin-top: 18px;
+}
+
+.operational {
+    color: #43dfa0;
+    font-weight: bold;
+    font-size: 19px;
+}
+
+.status-box p {
+    color: #a4b3c8;
+    margin-top: 12px;
+}
+
+.footer {
+    text-align: center;
+    color: #64758d;
+    font-size: 12px;
+    padding: 35px 0 10px;
+}
+
+.message {
+    color: #91a7c2;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+@media(max-width: 950px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .student {
+        position: static;
+        margin-top: 20px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .services, .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">
+        ☁ CLOUD HUB
+        <span>Enterprise Cloud Platform</span>
+    </div>
+
+    <div class="nav-title">MAIN MENU</div>
+
+    <div class="nav">
+        <a class="active" href="#dashboard">▦ Dashboard</a>
+        <a href="#services">☁ Cloud Services</a>
+        <a href="#system">◉ System Health</a>
+    </div>
+
+    <div class="nav-title">PROJECT</div>
+
+    <div class="nav">
+        <a href="#student">♙ Student Profile</a>
+    </div>
+
+    <div class="student" id="student">
+        <h4>Student Profile</h4>
+        <p>Name: Aashi Sachdeva</p>
+        <p>Roll No: 2648002</p>
+        <p>Project: Cloud Catalog</p>
+    </div>
+
+</aside>
+
+<!-- MAIN DASHBOARD -->
+<main class="main" id="dashboard">
+
+    <div class="topbar">
+        <div>
+            <h1>Cloud Management Dashboard</h1>
+            <p>Enterprise Cloud Service Monitoring & Overview</p>
+        </div>
+
+        <div class="live">
+            <span class="dot"></span> Live Dashboard
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h2>Welcome to Enterprise Cloud Services ☁</h2>
+
+        <p>
+            Manage and explore cloud infrastructure services
+            through one centralized dashboard. Monitor service
+            availability, pricing models and system health.
+        </p>
+
+        <button onclick="loadServices()">
+            Explore Cloud Services →
+        </button>
+    </section>
+
+    <!-- STATISTICS -->
+    <h2 class="section-title">Platform Overview</h2>
+
+    <section class="stats">
+
+        <div class="card">
+            <div class="icon">☁</div>
+            <h3>Total Cloud Services</h3>
+            <div class="number" id="totalServices">--</div>
+            <small>Registered services</small>
+        </div>
+
+        <div class="card">
+            <div class="icon">✓</div>
+            <h3>System Status</h3>
+            <div class="number" style="color:#43dfa0;font-size:21px"
+                 id="systemStatus">Checking</div>
+            <small>Application health</small>
+        </div>
+
+        <div class="card">
+            <div class="icon">◈</div>
+            <h3>Service Categories</h3>
+            <div class="number" id="totalCategories">--</div>
+            <small>IaaS / PaaS / SaaS</small>
+        </div>
+
+        <div class="card">
+            <div class="icon">♙</div>
+            <h3>Developer</h3>
+            <div class="number" style="font-size:17px"
+                 id="developer">Aashi Sachdeva</div>
+            <small>Project Owner</small>
+        </div>
+
+    </section>
+
+    <!-- CLOUD SERVICES -->
+    <section id="services">
+
+        <h2 class="section-title">☁ Available Cloud Services</h2>
+
+        <div class="actions">
+            <button class="btn" onclick="loadServices()">
+                ↻ Load Services
+            </button>
+        </div>
+
+        <div class="services" id="serviceList">
+            <p class="message">Loading cloud services...</p>
+        </div>
+
+        <p class="message" id="serviceMessage"></p>
+
+    </section>
+
+    <!-- SYSTEM HEALTH -->
+    <section id="system">
+
+        <h2 class="section-title">◉ System Health Monitoring</h2>
+
+        <div class="status-box">
+
+            <div class="operational" id="healthStatus">
+                ● Checking system health...
+            </div>
+
+            <p id="developerInfo">
+                Developer: Aashi Sachdeva
+            </p>
+
+            <p id="environmentInfo">
+                Environment: Cloud PaaS
+            </p>
+
+            <button class="btn secondary"
+                    onclick="checkStatus()"
+                    style="margin-top:20px">
+                ↻ Refresh System Status
+            </button>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        Enterprise Cloud Service Catalog | Node.js & Express
+        <br><br>
+        Developed by Aashi Sachdeva | Roll No: 2648002
+    </div>
+
+</main>
+</div>
+
+<script>
+
+// LOAD CLOUD SERVICES FROM EXPRESS API
+async function loadServices() {
+
+    const serviceList = document.getElementById("serviceList");
+    const message = document.getElementById("serviceMessage");
+
+    serviceList.innerHTML =
+        '<p class="message">Loading services...</p>';
+
+    try {
+
+        const response = await fetch('/api/services');
+
+        if (!response.ok) {
+            throw new Error("Unable to load services");
+        }
+
+        const services = await response.json();
+
+        document.getElementById("totalServices").textContent =
+            services.length;
+
+        const categories = [
+            ...new Set(services.map(service => service.category))
+        ];
+
+        document.getElementById("totalCategories").textContent =
+            categories.length;
+
+        serviceList.innerHTML = services.map(service => `
+
+            <div class="service-card">
+
+                <h3>☁ ${service.serviceName}</h3>
+
+                <p>Service ID: ${service.serviceId}</p>
+
+                <p>Category: ${service.category}</p>
+
+                <p>Pricing Model: ${service.pricingModel}</p>
+
+                <span class="category">
+                    ${service.category}
+                </span>
+
+            </div>
+
+        `).join("");
+
+        message.textContent =
+            "✓ Cloud services loaded successfully";
+
+    } catch (error) {
+
+        serviceList.innerHTML =
+            '<p class="message">Unable to load cloud services. Please try again.</p>';
+
+        message.textContent = error.message;
+    }
+}
+
+
+// CHECK SYSTEM STATUS FROM EXPRESS API
+async function checkStatus() {
+
+    try {
+
+        const response = await fetch('/api/status');
+
+        if (!response.ok) {
+            throw new Error("Status request failed");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("systemStatus").textContent =
+            data.status;
+
+        document.getElementById("healthStatus").textContent =
+            "● " + data.status;
+
+        document.getElementById("developer").textContent =
+            data.developer;
+
+        document.getElementById("developerInfo").textContent =
+            "Developer: " + data.developer;
+
+        document.getElementById("environmentInfo").textContent =
+            "Environment: " + data.environment;
+
+    } catch (error) {
+
+        document.getElementById("systemStatus").textContent =
+            "Unavailable";
+
+        document.getElementById("healthStatus").textContent =
+            "● System unavailable";
+
+        document.getElementById("healthStatus").style.color =
+            "#ff7777";
+    }
+}
+
+
+// AUTOMATICALLY LOAD DATA WHEN PAGE OPENS
+loadServices();
+checkStatus();
+
+</script>
+
+</body>
+</html>
